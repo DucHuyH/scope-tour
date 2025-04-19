@@ -344,59 +344,60 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
   
+        // Create team fucntion
         const createTeamForm = document.getElementById('createTeamForm');
-    if (createTeamForm) {
-        createTeamForm.addEventListener('submit', async (event) => {
-            event.preventDefault();
-            const teamName = document.getElementById('modal-team-name').value.trim();
-            
-            const userId = localStorage.getItem('userId');
-            
-            if (!teamName) {
-                openModalFailAction('Team name is required.');
-                return;
-            }
-
-            if (!userId) {
-                window.location.href = 'login.html'; // Redirect to login if no user ID
-                return;
-            }
-
-            try {
-                const response = await fetch('http://localhost:3000/api/team', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ 
-                        teamName,
-                        userId: parseInt(userId) // Convert to number
-                    })
-                });
+        if (createTeamForm) {
+            createTeamForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const teamName = document.getElementById('modal-team-name').value.trim();
                 
-                const result = await response.json();
+                const userId = localStorage.getItem('userId');
                 
-                if (response.ok) {
-                    const teamId = result.teamId;
-                    console.log('New team created with ID:', teamId);
-                    
-                    openModalSuccessAction("Create team successfully!");
-                    const currentQuery = searchInput.value.trim();
-                    if (currentQuery) {
-                        searchTeams(currentQuery);
-                    } else {
-                        fetchAllTeams();
-                    }
-                    
-                    bootstrap.Modal.getInstance(document.getElementById('reg-modal')).hide();
-                    createTeamForm.reset();
-                } else {
-                    openModalFailAction(result.message || "Failed to create team.");
+                if (!teamName) {
+                    openModalFailAction('Team name is required.');
+                    return;
                 }
-            } catch (error) {
-                console.error('Error creating team:', error);
-                openModalFailAction("An error occurred while creating the team.");
-            }
-        });
-    }
+
+                if (!userId) {
+                    window.location.href = 'login.html'; // Redirect to login if no user ID
+                    return;
+                }
+
+                try {
+                    const response = await fetch('http://localhost:3000/api/team', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ 
+                            teamName,
+                            userId: parseInt(userId) // Convert to number
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok) {
+                        const teamId = result.teamId;
+                        console.log('New team created with ID:', teamId);
+                        
+                        openModalSuccessAction("Create team successfully!");
+                        const currentQuery = searchInput.value.trim();
+                        if (currentQuery) {
+                            searchTeams(currentQuery);
+                        } else {
+                            fetchAllTeams();
+                        }
+                        
+                        bootstrap.Modal.getInstance(document.getElementById('reg-modal')).hide();
+                        createTeamForm.reset();
+                    } else {
+                        openModalFailAction(result.message || "Failed to create team.");
+                    }
+                } catch (error) {
+                    console.error('Error creating team:', error);
+                    openModalFailAction("An error occurred while creating the team.");
+                }
+            });
+        }
   
     fetchAllTeams();
 });

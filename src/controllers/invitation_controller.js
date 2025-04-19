@@ -163,7 +163,7 @@ class InvitationController {
 
                 let inviteLink = "";
                 if (user) {
-                    oldUserEmails.push({ email, inviteLink: `http://localhost:5500//src/views/signup.html?email=${encodeURIComponent(email)}&token=${token}&team_id=${team_id}` });
+                    oldUserEmails.push({ email, inviteLink: `http://localhost:5500//src/views/login.html?email=${encodeURIComponent(email)}&token=${token}&team_id=${team_id}` });
                 } else {
                     newUserEmails.push({ email, inviteLink: `http://localhost:5500//src/views/signup.html?email=${encodeURIComponent(email)}&token=${token}&team_id=${team_id}` });
                 }

@@ -1,7 +1,6 @@
 document.addEventListener("DOMContentLoaded", async () => {
     const nameInput = document.getElementById("name");
     const emailInput = document.getElementById("email");
-    const phoneInput = document.getElementById("phone");
     const imageInput = document.getElementById("image");
     const profileImage = document.querySelector(".profile-image img");
 
@@ -37,7 +36,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             // const user = JSON.parse(data.user);
             nameInput.value = data.user.name ? data.user.name : "";
             emailInput.value = data.user.email;
-            phoneInput.value = data.user.phone_number ? data.user.phone_number : "";
 
             if (data.user.image) {
                 console.log(data.user.image)
@@ -67,7 +65,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         const formData = new FormData();
         formData.append("user_name", nameInput.value);
         formData.append("email", emailInput.value);
-        formData.append("phone_number", phoneInput.value);
         if (imageInput.files[0]) {
             formData.append("image", imageInput.files[0]);
         }
