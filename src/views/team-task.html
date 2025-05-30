@@ -54,7 +54,7 @@
           <i class="fa-solid fa-circle-user"></i>
         </div>
         <div class="user-name">
-          <h3 class="my-0">Trần Quang Hiếu</h3>
+          <h3 class="my-0" id="name-of-user">Trần Quang Hiếu</h3>
         </div>
         <div class="user-streak">
           <img src="../public/img/list-team-goal/slider2.png" alt="" class="icon-streak">
@@ -77,7 +77,7 @@
       <div class=" button-list">
         <div class="create-btn">
           <button data-bs-toggle="modal" 
-          data-bs-target="#reg-modal">
+          data-bs-target="#reg-modal" onclick="resetDateTime()">
             <i class="fa-solid fa-circle-plus"></i>
             <span>Create</span>
           </button>
@@ -134,14 +134,17 @@
                   <i class="fa-solid fa-asterisk"></i>
                 </div>
               </label>
-              <input type="text" class="form-control mb-3" id="modal-task-name" required 
-                      placeholder="Do assignment">
+              <input type="text" class="form-control mb-1" id="modal-task-name" required 
+                      placeholder="Do assignment" maxlength="50">
+              <small id="char-count-task-name" class="text-muted mb-3 d-block">0/50 characters</small>
 
               <label for="modal-task-des" class="form-label my-1">Description</label>
-              <input type="text" class="form-control mb-3" id="modal-task-des"  placeholder="Do it on Sakai">
+              <input type="text" class="form-control mb-1" id="modal-task-des"  placeholder="Do it on Sakai" maxlength="100">
+              <small id="char-count-task-des" class="text-muted mb-3 d-block">0/100 characters</small>
               
               <label for="modal-task-time" class="form-label my-1">Start and End Time</label>
-              <input type="text" name="datetimes" style="width: 100%; height: 40px;" id="modal-task-time" class="form-control mb-3" />
+              <!-- Readonly: Có thể chọn,.... nhưng không thể nhập text -->
+              <input type="text" name="datetimes" style="width: 100%; height: 40px;" id="modal-task-time" class="form-control mb-3" readonly />
               
               <!-- Form-check -->
                <div class="extra-setting d-flex align-items-center justify-content-between">
@@ -455,9 +458,9 @@
 
     <div id="task">
       <h5 class="heading">
-        <span>Tasks of subject</span>
-        <span class="subject-name">CDIO</span>
-      </h4>
+        <span>Tasks of</span>
+        <span id="subject-name" class="fw-semibold">CDIO</span>
+      </h5>
 
       <div class="list-task">
           <!-- Accordion -->
@@ -735,7 +738,7 @@
             </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No, Cancel</button>
-              <button type="submit" class="btn btn-primary btn-yes" data-bs-toggle="modal" data-bs-target="#modal-success-action" onclick="showModal('Your Task Completed!')">
+              <button type="submit" class="btn btn-primary btn-yes" data-bs-toggle="modal" data-bs-target="#modal-success-action" onclick="showModalActionSuccess('Your Task Completed!')">
                 Yes,
                 <span class="type-of-action">Complete</span>
               </button>
@@ -867,7 +870,7 @@
             <i class="fa-solid fa-trash-can type-confirmation-img"></i>
             <h5 class="modal-title ms-2 fw-bold" id="modal-title">
               Delete
-              <span class="type-of-object">Subject</span>
+              <span class="type-of-object">Task</span>
             </h5>
             <!-- dismiss: Khi click vào button close thì sẽ đóng modal -->
             <button type="button" class="btn-close" 
@@ -877,10 +880,10 @@
           </div>
           <!-- <form action=""> -->
             <div class="modal-body">
-              <div class="question-confirmation d-flex align-items-center fs-5 fw-medium">
+              <div class="question-confirmation fs-5 fw-medium">
                 <span>Are you sure want to delete</span>
-                <span class="object-deleted-name fw-semibold my-0 mx-1">
-                  CDIO
+                <span class="object-deleted-name fw-semibold my-0">
+                  this task
                 </span>
                 <span>?</span>
               </div>
@@ -889,9 +892,9 @@
                 <i class="fa-solid fa-triangle-exclamation"></i>
                 <span class="warning-content ms-1">
                   By Deleting this
-                  <span class="type-of-object">Subject</span>
+                  <span class="type-of-object">Task</span>
                   ,
-                  <span class="waring-desc">all the data about subject and task will also be deleted.</span>
+                  <span class="waring-desc">all the data about task will also be deleted.</span>
                 </span>
               </div>
               
@@ -923,7 +926,7 @@
              <i class="fa-solid fa-pen-to-square type-confirmation-img"></i>
              <h5 class="modal-title ms-2 fw-bold" id="modal-title">
                Edit
-               <span class="type-of-object">Subject</span>
+               <span class="type-of-object">Task</span>
              </h5>
              <!-- dismiss: Khi click vào button close thì sẽ đóng modal -->
              <button type="button" class="btn-close" 
@@ -933,10 +936,10 @@
            </div>
            <!-- <form action=""> -->
              <div class="modal-body">
-               <div class="question-confirmation d-flex align-items-center fs-5 fw-medium">
+               <div class="question-confirmation fs-5 fw-medium">
                  <span>Are you sure want to edit</span>
-                 <span class="object-deleted-name fw-semibold my-0 mx-1">
-                   CDIO
+                 <span class="object-deleted-name fw-semibold my-0">
+                   this task
                  </span>
                  <span>?</span>
                </div>
@@ -952,7 +955,7 @@
              </div>
              <div class="modal-footer">
                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No, Cancel</button>
-               <button type="submit" class="btn btn-primary btn-yes">
+               <button type="button" class="btn btn-primary btn-yes" id="btn-confirm-edit">
                  Yes,
                  <span class="type-of-action">Edit</span>
                </button>
@@ -963,6 +966,66 @@
        </div>
      </div>
     
+     <!-- MODAL UPDATE TASK -->
+    <div class="modal fade" id="update-task-modal" 
+    tabindex="-1" 
+    aria-labelledby="modal-title" 
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modal-title">Update task</h5>
+                <button type="button" class="btn-close" 
+                    data-bs-dismiss="modal" 
+                    aria-label="Close"></button>
+            </div>
+            <form id="updateTaskForm">
+                <div class="modal-body">
+                    <input type="hidden" id="update-task-id">
+                    
+                    <label for="update-task-name" class="form-label my-1">
+                        <span>Task name</span>
+                        <div class="icon-important">
+                            <i class="fa-solid fa-asterisk"></i>
+                        </div>
+                    </label>
+                    <input type="text" class="form-control mb-1" id="update-task-name" required 
+                            placeholder="Do assignment" maxlength="50">
+                    <small id="char-count-task-name-update" class="text-muted mb-3 d-block">0/50 characters</small>
+
+                    <label for="update-task-description" class="form-label my-1">Description</label>
+                    <input type="text" class="form-control mb-1" id="update-task-description" 
+                          placeholder="Do it on Sakai" maxlength="100">
+                    <small id="char-count-task-des-update" class="text-muted mb-3 d-block">0/100 characters</small>
+                    
+                    <label for="update-task-time" class="form-label my-1">Start and End Time</label>
+                    <input type="text" name="update-datetimes" style="width: 100%; height: 40px;" 
+                          id="update-task-time" class="form-control mb-3" readonly />
+                    
+                    <div class="extra-setting d-flex align-items-center justify-content-between">
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" id="update-high-priority">
+                            <label class="form-check-label" for="update-high-priority">
+                                High Priority
+                            </label>
+                        </div>
+
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" id="update-time-reminder">
+                            <label class="form-check-label" for="update-time-reminder">
+                                Time Reminder
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
 
   </main>
   <!--End: Main Content -->
@@ -972,7 +1035,9 @@
 
   <script src="../js/component.js"></script>
   <script type="module" src="../public/activity/time.js"></script>
-  <script type="module" src="../public/activity/subject.js"></script>
+
+  <!-- Handle logic of task -->
+  <script type="module" src="../public/activity/task.js"></script>
 
   <!-- layout delete -->
    <script src="../js/toggeLayoutDelete.js"></script>
@@ -980,16 +1045,49 @@
    <!-- Date time range piker -->
    <script>
     $(function() {
-      $('input[name="datetimes"]').daterangepicker({
-        timePicker: true,
-        startDate: moment().startOf('hour'),
-        endDate: moment().startOf('hour').add(32, 'hour'),
-        locale: {
-          format: 'DD/MM/YYYY hh:mm A'
-        }
-      });
+        // Create form initialization
+        $('input[name="datetimes"]').daterangepicker({
+            timePicker: true,
+            startDate: moment().startOf('hour'),
+            endDate: moment().startOf('hour').add(32, 'hour'),
+            locale: {
+                format: 'DD/MM/YYYY hh:mm A'
+            }
+        });
+
+        // Update form initialization
+        $('input[name="update-datetimes"]').daterangepicker({
+            timePicker: true,
+            startDate: moment().startOf('hour'),
+            endDate: moment().startOf('hour').add(32, 'hour'),
+            locale: {
+                format: 'DD/MM/YYYY hh:mm A'
+            }
+        });
     });
-    </script>
+  </script>
+
+  <script>
+        function resetDateTime() {
+          console.log('Reset datetime');
+          let datetimeInput = $('input[name="datetimes"]');
+
+          // Reset giá trị hiển thị
+          datetimeInput.val('');
+
+          // Khởi tạo lại DateRangePicker với giá trị mặc định
+          datetimeInput.daterangepicker({
+              timePicker: true,
+              startDate: moment().startOf('hour'),
+              endDate: moment().startOf('hour').add(32, 'hour'),
+              locale: {
+                  format: 'DD/MM/YYYY hh:mm A'
+              }
+          });
+      }
+
+
+  </script>
 
 
     <!-- Delete comment task -->
@@ -1007,6 +1105,18 @@
 
     <!-- Uncheck all item in modal -->
   <script src="../js/uncheck-item-modal.js"></script>
+
+   <!-- Count character -->
+   <script src="../js/countCharacter.js"></script>
+   <script>
+     // Gọi hàm cho từng input cần theo dõi
+     document.addEventListener("DOMContentLoaded", function () {
+         addCharacterCounter("modal-task-name", "char-count-task-name");
+         addCharacterCounter("modal-task-des", "char-count-task-des");
+         addCharacterCounter("update-task-name", "char-count-task-name-update");
+         addCharacterCounter("update-task-description", "char-count-task-des-update");
+     });
+   </script>
 
 
 </body>
