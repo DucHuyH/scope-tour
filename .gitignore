@@ -1,7 +1,7 @@
 .env
 package-lock.json
 package.json
-src/config.js
+src/config/config.json
 
 # Ignore node_modules
 node_modules/
