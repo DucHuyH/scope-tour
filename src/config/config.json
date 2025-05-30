@@ -1,9 +1,0 @@
-{
-  "development": {
-    "username": "cuong",
-    "password": "cuong",
-    "database": "scope_tour",
-    "host": "127.0.0.1",
-    "dialect": "mysql"
-  }
-}
