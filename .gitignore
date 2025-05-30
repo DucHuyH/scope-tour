@@ -1,0 +1,13 @@
+.env
+package-lock.json
+package.json
+src/config.js
+
+# Ignore node_modules
+node_modules/
+# Ignore build output
+dist/
+# Ignore logs
+logs/
+# Ignore temporary files
+*.log
