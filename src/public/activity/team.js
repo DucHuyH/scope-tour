@@ -1,3 +1,4 @@
+const BASE_URL = "http://42.1.98.58:3000";
 document.addEventListener('DOMContentLoaded', function () {
   const colors = ['#E08963', '#5E96AE', '#f15f0e', '#A2C139']; // Màu luân phiên
 
@@ -62,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const teamList = document.getElementById('teamList');
       teamList.innerHTML = '<span>Loading...</span>';
       try {
-          const response = await fetch('http://localhost:3000/api/team');
+          const response = await fetch('http://${BASE_URL}/api/team');
           if (!response.ok) throw new Error('Network response was not ok');
           const data = await response.json();
           renderTeams(data.teams, false);
@@ -81,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Delete team
   async function deleteTeam(teamId) {
       try {
-          const response = await fetch(`http://localhost:3000/api/team/${teamId}`, {
+          const response = await fetch(`http://${BASE_URL}/api/team/${teamId}`, {
               method: 'DELETE'
           });
           const result = await response.json();
@@ -118,7 +119,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       try {
-          const response = await fetch(`http://localhost:3000/api/team/${teamId}`, {
+          const response = await fetch(`http://${BASE_URL}/api/team/${teamId}`, {
               method: 'PUT',
               headers: {
                   'Content-Type': 'application/json'
@@ -149,7 +150,7 @@ document.addEventListener('DOMContentLoaded', function () {
           const teamList = document.getElementById('teamList');
           teamList.innerHTML = '<span>Searching...</span>';
           try {
-              const url = `http://localhost:3000/api/team?search=${encodeURIComponent(searchQuery.trim())}`;
+              const url = `http://${BASE_URL}/api/team?search=${encodeURIComponent(searchQuery.trim())}`;
               const response = await fetch(url);
               if (!response.ok) throw new Error('Network response was not ok');
               const data = await response.json();
@@ -208,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
             try {
-                const response = await fetch('http://localhost:3000/api/team', {
+                const response = await fetch('http://${BASE_URL}/api/team', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ teamName })
