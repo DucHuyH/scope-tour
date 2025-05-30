@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     sendBtn.addEventListener("click", function () {
         const email = emailInput.value.trim();
-        var emails = [email, "huynhduchuy47@gmail.com", "vohungcuong@dtu.edu.vn"]
 
         if (!email) {
             messageElement.style.color = "red";
@@ -13,14 +12,14 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        console.log("Email:", emails);
+        console.log("Email:", email);
 
         fetch("http://localhost:3000/api/invitation", { // 🔥 Đảm bảo đường dẫn API đúng
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ emails })
+            body: JSON.stringify({ email })
         })
         .then(response => response.json())
         .then(data => {

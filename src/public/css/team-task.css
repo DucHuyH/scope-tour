@@ -100,23 +100,12 @@ body{
     
     .task-title{
       font-size: 18px;
-      margin-top: 2px;
     }
 
     .task-desc {
       font-size: 16px;
     }
-
-    .task-title, .task-desc {
-      white-space: nowrap;   /* Ngăn nội dung xuống dòng */
-      overflow: hidden;      /* Ẩn phần dư thừa */
-      text-overflow: ellipsis; /* Hiển thị dấu "..." nếu nội dung quá dài */
-      max-width: 200px; /* Điều chỉnh độ rộng phù hợp */
-      display: block; /* Đảm bảo các phần tử hiển thị đúng */
-  }
 }
-
-
 
 .list-task .time-of-task {
     
@@ -296,5 +285,5 @@ body{
 }
 
 .status-of-task[data-status="Upcoming"] {
-  color: #FB9706;
+  color: var(--secondary-color);
 }

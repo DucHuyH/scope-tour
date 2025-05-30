@@ -13,35 +13,16 @@
         });
     
       // Hàm hiển thị modal với tiêu đề tùy chỉnh
-      function showModalActionSuccess(title = "Default Title") {
-        const modalElement = document.getElementById("modal-success-action");
-        const modalTitleElement = modalElement.querySelector(".modal-title");
-    
-        if (modalTitleElement) {
-            modalTitleElement.innerText = title;
-            modalTitleElement.style.visibility = "visible"; // Đảm bảo tiêu đề hiển thị
-        } else {
-            console.error("Không tìm thấy phần tử modal-title!");
-            return;
-        }
-    
-        // Tạo instance của modal Bootstrap
-        const modalInstance = new bootstrap.Modal(modalElement);
-        modalInstance.show();
-    
-        // Tự động đóng modal sau 1.5 giây
+      function showModal(title = "Default Title") {
         setTimeout(() => {
-          modalInstance.hide();
-          
-          // Xóa backdrop nếu nó vẫn tồn tại
-          const backdrops = document.querySelectorAll(".modal-backdrop");
-          backdrops.forEach(backdrop => backdrop.remove());
-      
-          // Khắc phục trường hợp body vẫn bị class `modal-open`
-          document.body.classList.remove("modal-open");
-          document.body.style.overflow = "auto"; // Nếu cần
-      }, 1500);
-      
-    }
-    
+          const modalTitleElement = document.querySelector("#modal-success-action .modal-title");
+          if (modalTitleElement) {
+            modalTitleElement.innerText = title;
+            modalTitleElement.style.visibility = "visible"; // Hiển thị lại tiêu đề sau khi cập nhật
+            new bootstrap.Modal(document.getElementById("modal-success-action")).show();
+          } else {
+            console.error("Không tìm thấy phần tử modal-title!");
+          }
+        }, 300); // Đợi modal tải hoàn tất trước khi thay đổi tiêu đề
+      }
     

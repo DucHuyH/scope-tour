@@ -647,6 +647,17 @@ main {
     color: #000;
   }
 
+  #team .img-status {
+    width: 50%;
+    border-radius: 10px;
+  }
+
+  #team .text-status {
+    font-weight: 500;
+    margin-top: 20px;
+    font-size: 24px;
+  }
+
 
   /* MODAL CREATE TEAM */
   .examples {
@@ -665,11 +676,6 @@ main {
     width: 100%;
   }
 
-  #sample2 {
-    display: block;
-    width: 100%;
-  }
-
   .modal-footer .btn-primary {
     color: #fff;
   }
@@ -684,7 +690,6 @@ main {
     color: red;
     height: 100%;
     margin-left: 4px;
-    margin-right: 4px;
     margin-top: 4px;
   }
 
