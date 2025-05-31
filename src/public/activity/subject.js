@@ -90,17 +90,25 @@ document.addEventListener("DOMContentLoaded", function () {
     async function searchSubjects(searchQuery) {
         const SubjectList = document.getElementById("SubjectList");
         SubjectList.innerHTML = "<li>Searching...</li>";
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const teamId = urlParams.get('teamId');
+
         try {
-        const url = `http://localhost:3000/api/Subject?search=${encodeURIComponent(
-            searchQuery.trim()
-        )}`;
-        const response = await fetch(url);
-        if (!response.ok) throw new Error("Network response was not ok");
-        const data = await response.json();
-        renderSubjects(data.Subjects, true); // Pass isSearch=true for search-specific messaging
+            let url = `http://localhost:3000/api/Subject?search=${encodeURIComponent(
+                searchQuery.trim()
+            )}`;
+
+            if (teamId) {
+                url += `&teamId=${encodeURIComponent(teamId)}`; // Append teamId if available
+            }
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("Network response was not ok");
+            const data = await response.json();
+            renderSubjects(data.Subjects, true); // Pass isSearch=true for search-specific messaging
         } catch (error) {
-        console.error("Error searching Subjects:", error);
-        SubjectList.innerHTML = "<li>Error searching Subjects</li>";
+            console.error("Error searching Subjects:", error);
+            SubjectList.innerHTML = "<li>Error searching Subjects</li>";
         }
     }
 
@@ -126,7 +134,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 300);
 
         searchInput.addEventListener("input", () => {
-        debouncedSearch(searchInput.value);
+            debouncedSearch(searchInput.value);
         });
 
         searchInput.addEventListener("keydown", (e) => {
