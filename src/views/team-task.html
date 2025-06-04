@@ -127,45 +127,50 @@
               </button>
           </div>
           <form id="createTaskForm">
-            <div class="modal-body">
-              <label for="modal-task-name" class="form-label my-1">
-                <span>Task name</span>
-                <div class="icon-important">
-                  <i class="fa-solid fa-asterisk"></i>
-                </div>
-              </label>
-              <input type="text" class="form-control mb-3" id="modal-task-name" required 
-                      placeholder="Do assignment">
+  <div class="modal-body">
+    <label for="modal-task-name" class="form-label">Task name</label>
+    <input
+      type="text"
+      class="form-control mb-3"
+      id="modal-task-name"
+      required
+      placeholder="Do assignment"
+    />
 
-              <label for="modal-task-des" class="form-label my-1">Description</label>
-              <input type="text" class="form-control mb-3" id="modal-task-des"  placeholder="Do it on Sakai">
-              
-              <label for="modal-task-time" class="form-label my-1">Start and End Time</label>
-              <input type="text" name="datetimes" style="width: 100%; height: 40px;" id="modal-task-time" class="form-control mb-3" />
-              
-              <!-- Form-check -->
-               <div class="extra-setting d-flex align-items-center justify-content-between">
-                  <div class="form-check mt-2">
-                  <input class="form-check-input" type="checkbox" value="" id="high-priority">
-                  <label class="form-check-label" for="high-priority">
-                    High Priority
-                  </label>
-                </div>
+    <label for="modal-task-des" class="form-label">Description</label>
+    <input
+      type="text"
+      class="form-control mb-3"
+      id="modal-task-des"
+      placeholder="Do it on Sakai"
+    />
 
-                <div class="form-check mt-2">
-                  <input class="form-check-input" type="checkbox" value="" id="time-reminder">
-                  <label class="form-check-label" for="time-reminder">
-                    Time Reminder
-                  </label>
-                </div>
-               </div>
-              
-            </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" class="btn btn-primary">Create</button>
-              </div>
+    <label for="modal-task-time" class="form-label">Start and End Time</label>
+    <input
+      type="text"
+      name="datetimes"
+      class="form-control mb-3"
+      id="modal-task-time"
+      placeholder="Select date & time"
+      style="width: 100%; height: 40px;"
+    />
+
+    <!-- Optional checkboxes, etc. -->
+  </div>
+  <div class="modal-footer">
+    <button
+      type="button"
+      class="btn btn-secondary"
+      data-bs-dismiss="modal"
+    >
+      Cancel
+    </button>
+    <button type="submit" class="btn btn-primary">
+      Create
+    </button>
+  </div>
           </form>
+
           
         </div>
       </div>
@@ -972,7 +977,7 @@
 
   <script src="../js/component.js"></script>
   <script type="module" src="../public/activity/time.js"></script>
-  <script type="module" src="../public/activity/subject.js"></script>
+  <script type="module" src="../public/activity/task.js"></script>
 
   <!-- layout delete -->
    <script src="../js/toggeLayoutDelete.js"></script>

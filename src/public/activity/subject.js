@@ -238,40 +238,42 @@ document.addEventListener("DOMContentLoaded", function () {
         modal.show();
     }
 
-    document.getElementById('updateSubjectForm').addEventListener('submit', async function(event) {
-        event.preventDefault();
-    
-        const subjectId = document.getElementById('update-subject-id').value;
-        const subjectName = document.getElementById('update-subject-name').value.trim();
-        const description = document.getElementById('update-subject-description').value.trim();
-    
-        if (!subjectId || !subjectName) {
-            alert('Subject ID and name are required!');
-            return;
-        }
-    
-        try {
-            const response = await fetch(`http://localhost:3000/api/subject/${subjectId}`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ subjectName, description })
-            });
-            const result = await response.json();
-            if (response.ok) {
-                alert(result.message);
-                fetchAllSubjects(); // Refresh subject list (assuming fetchAllSubjects() exists)
-                const modal = bootstrap.Modal.getInstance(document.getElementById('updateSubjectModal'));
-                modal.hide();
-            } else {
-                alert(result.message || 'Failed to update subject.');
+    document
+        .getElementById('updateSubjectForm')
+        .addEventListener('submit', async function(event) {
+            event.preventDefault();
+        
+            const subjectId = document.getElementById('update-subject-id').value;
+            const subjectName = document.getElementById('update-subject-name').value.trim();
+            const description = document.getElementById('update-subject-description').value.trim();
+        
+            if (!subjectId || !subjectName) {
+                alert('Subject ID and name are required!');
+                return;
             }
-        } catch (error) {
-            console.error('Error updating subject:', error);
-            alert('An error occurred while updating the subject.');
-        }
-    });
+        
+            try {
+                const response = await fetch(`http://localhost:3000/api/subject/${subjectId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ subjectName, description })
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    alert(result.message);
+                    fetchAllSubjects(); // Refresh subject list (assuming fetchAllSubjects() exists)
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('updateSubjectModal'));
+                    modal.hide();
+                } else {
+                    alert(result.message || 'Failed to update subject.');
+                }
+            } catch (error) {
+                console.error('Error updating subject:', error);
+                alert('An error occurred while updating the subject.');
+            }
+        });
     
 
     // Initial load of all Subjects
