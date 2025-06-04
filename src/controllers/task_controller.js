@@ -63,10 +63,19 @@ exports.getTaskById = async (req, res) => {
 exports.updateTask = async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, description, due_date, status } = req.body;
+    const { title, description, due_date, status, completed_at } = req.body; // Added completed_at
     const task = await Task.findByPk(id);
     if (!task) return res.status(404).json({ error: 'Task not found' });
-    await task.update({ title, description, due_date, status });
+    
+    // Build update object with only provided fields
+    const updateData = {};
+    if (title !== undefined) updateData.title = title;
+    if (description !== undefined) updateData.description = description;
+    if (due_date !== undefined) updateData.due_date = due_date;
+    if (status !== undefined) updateData.status = status;
+    if (completed_at !== undefined) updateData.completed_at = completed_at;
+    
+    await task.update(updateData);
     return res.status(200).json({
       message: 'Task updated successfully',
       data: task

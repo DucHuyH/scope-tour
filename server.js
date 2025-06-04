@@ -20,8 +20,14 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 // Update your CORS configuration in server.js
 app.use(cors({
-  origin: '*',  // This allows access from any origin - we'll add security later
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    origin: [
+    'http://localhost:5500',
+    'http://127.0.0.1:5500',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000'
+  ],
+  methods: ['GET', 'POST', 'PUT','PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
   credentials: true
 }));
 
